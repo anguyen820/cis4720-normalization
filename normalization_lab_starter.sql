@@ -58,15 +58,16 @@ show tables;
    Use these table names:  owner, pet
 
    Step 1  DIAGNOSE:
-/*
+
 The table breaks 1NF because pet1_name, pet2_name, and pet3_name are repeating columns.
 Each pet should have its own row instead.
-*/
+
 
    Step 2  DESIGN:
-/*
+
 owner (owner_id PK, owner_name, owner_city)
 pet (pet_id PK, pet_name, owner_id FK)
+
 */
 
 /* Step 3  CREATE */
@@ -133,15 +134,16 @@ join pet p on o.owner_id = p.owner_id;
    Use these table names:  building, apartment_unit
 
    Step 1  DIAGNOSE:
-/* 
+
 The table breaks 2NF because building_name and building_address only depend on
 building_id instead of the whole primary key (building_id, unit_number).
-*/
+
 
    Step 2  DESIGN:
-/*
+
 building (building_id PK, building_name, building_address)
 apartment_unit (building_id PK/FK, unit_number PK, bedrooms, monthly_rent)
+
 */
 
 /* Step 3  CREATE */
@@ -206,15 +208,16 @@ join apartment_unit a on b.building_id = a.building_id;
    Use these table names:  department, employee
 
    Step 1  DIAGNOSE:
-/*
+
 The table breaks 3NF because dept_name and dept_phone depend on dept_id instead of directly on emp_id.
 This creates a transitive dependency because department information is repeated for employees.
-*/
+
 
    Step 2  DESIGN:
-/*
+
 department(dept_id PK, dept_name, dept_phone)
 employee(emp_id PK, emp_name, hire_year, dept_id FK)
+
 */
 
 /* Step 3  CREATE */
@@ -286,17 +289,18 @@ join department d on e.dept_id = d.dept_id;
    must also be a foreign key.
 
    Step 1  DIAGNOSE:
-/*
+
 The table breaks 2NF because student_name and student_major only depend on student_id,
 while course_name, course_description, and units only depend on course_id instead of the 
 whole composite key (student_id, course_id). Grade depends on both columns.
-*/
+
 
    Step 2  DESIGN:
-/*
+
 student(student_id PK, student_name, student_major)
 course(course_id PK, course_name, course_description, units)
 enrollment(student_id PK/FK, course_id PK/FK, grade)
+
 */
 
 /* Step 3  CREATE */
@@ -357,3 +361,4 @@ join course c on e.course_id = c.course_id;
 
 -- show all tables
 show tables;
+
